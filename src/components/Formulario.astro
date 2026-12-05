@@ -1,0 +1,168 @@
+---
+import { contacto } from "../datos/contacto";
+const { postula = false } = Astro.props;
+---
+
+<form
+  class="panel form"
+  data-form
+  data-endpoint={contacto.endpoint}
+  data-tipo={postula ? "postulacion" : "contacto"}
+>
+  <h2>{postula ? "Datos de tu banda" : "Envíanos tu consulta"}</h2><p>
+    Los campos con * son obligatorios. {
+      contacto.endpoint ? "" : "Modo de prueba: todavía no se envían datos."
+    }
+  </p><div class="form-grid">
+    {
+      postula && (
+        <label>
+          Nombre de la banda *<input name="banda" required maxlength="120" />
+        </label>
+      )
+    }<label
+      >{postula ? "Representante" : "Nombre"} *<input
+        name="nombre"
+        autocomplete="name"
+        required
+        maxlength="120"
+      /></label
+    ><label
+      >Correo electrónico *<input name="correo" type="email" autocomplete="email" required /></label
+    >{
+      postula ? (
+        <>
+          <>
+            <label>
+              WhatsApp con código de país *
+              <input
+                name="whatsapp"
+                type="tel"
+                pattern="[+][0-9]{8,15}"
+                placeholder="+593..."
+                required
+              />
+            </label>
+            <label>
+              Ciudad *<input name="ciudad" value="Quito" required />
+            </label>
+            <label>
+              Integrantes *<input name="integrantes" type="number" min="1" max="100" required />
+            </label>
+            <label>
+              Género musical
+              <input name="genero" />
+            </label>
+            <label>
+              Redes sociales
+              <input name="redes" />
+            </label>
+            <label>
+              Material musical (URL)
+              <input name="material" type="url" />
+            </label>
+            <label>
+              Canciones originales
+              <select name="originales">
+                <>
+                  <option>Sí</option>
+                  <option>No</option>
+                  <option>En proceso</option>
+                </>
+              </select>
+            </label>
+            <label>
+              Experiencia en vivo
+              <select name="vivo">
+                <>
+                  <option>Sí</option>
+                  <option>No</option>
+                </>
+              </select>
+            </label>
+            <label>
+              Objetivo musical
+              <textarea name="objetivo" rows="3" />
+            </label>
+          </>
+        </>
+      ) : (
+        <>
+          <>
+            <label>
+              Motivo *
+              <select name="motivo" required>
+                <option value="">Selecciona</option>
+                {[
+                  "Bandas",
+                  "Productores",
+                  "Locales y organizadores",
+                  "Marcas",
+                  "Prensa y colaboraciones",
+                ].map((m) => (
+                  <option>{m}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Organización / banda
+              <input name="organizacion" />
+            </label>
+          </>
+        </>
+      )
+    }
+  </div><label
+    >{postula ? "¿Por qué quieren participar?" : "Mensaje"} *<textarea
+      name="mensaje"
+      rows="5"
+      required
+      maxlength="3000"></textarea></label
+  ><label class="consent"
+    ><input type="checkbox" name="consentimiento" required />
+    <span
+      >Acepto el tratamiento de datos según la <a href="/privacidad">política de privacidad</a>. *</span
+    ></label
+  ><button type="submit" class="boton-principal"
+    >{
+      contacto.endpoint
+        ? postula
+          ? "Enviar postulación"
+          : "Enviar mensaje"
+        : "Validar " + (postula ? "postulación" : "mensaje")
+    } →</button
+  ><p class="form-status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-form]").forEach((form) =>
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>(".form-status");
+      if (!status) return;
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        status.textContent =
+          "Datos válidos. No se han enviado: el canal oficial está pendiente de configuración.";
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      if (button) button.disabled = true;
+      try {
+        const data = new FormData(form);
+        data.set("tipo", form.dataset.tipo || "contacto");
+        const response = await fetch(endpoint, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error("Error");
+        status.textContent = "Formulario enviado correctamente.";
+        form.reset();
+      } catch {
+        status.textContent = "No se pudo enviar. Inténtalo de nuevo.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }),
+  );
+</script>

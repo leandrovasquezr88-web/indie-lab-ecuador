@@ -1,0 +1,64 @@
+---
+import Contenedor from "../ui/Contenedor.astro";
+import ensayo from "../../../pack/imagenes/indie-press-temporal.jpg";
+---
+
+<section id="escena" class="bg-fondo py-20 sm:py-28 lg:py-32">
+  <Contenedor>
+    <div data-revelar>
+      <p class="eyebrow">01 / THE INDEPENDENT SCENE</p>
+      <h2
+        class="mt-8 max-w-[1000px] font-titulos text-[clamp(2.8rem,6.6vw,6.5rem)] leading-[.99] font-bold tracking-[-.055em] uppercase"
+      >
+        El talento necesita<br class="hidden lg:block" /> más que un<br class="hidden lg:block" /> escenario.
+      </h2>
+    </div>
+    <div class="mt-14 grid items-start gap-12 md:mt-16 md:grid-cols-2 lg:gap-24" data-revelar>
+      <figure
+        class="scene-photo-wrap relative min-h-[400px] overflow-hidden bg-superficie sm:min-h-[520px]"
+      >
+        <img
+          src={ensayo.src}
+          width={ensayo.width}
+          height={ensayo.height}
+          alt="Mesa de audio para producción musical, imagen referencial"
+          class="scene-photo absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption
+          class="absolute bottom-5 left-5 z-10 font-etiquetas text-[.65rem] tracking-[.16em]"
+        >
+          REC ● TAKE 01
+        </figcaption>
+      </figure>
+      <div class="pt-0 md:pt-1">
+        <p class="max-w-md text-lg leading-[1.65] text-texto sm:text-xl">
+          Tener una banda implica mucho más que ensayar. También significa construir una identidad,
+          conectar con nuevas audiencias, encontrar oportunidades y dar vida a música original.
+        </p>
+        <p class="mt-7 max-w-md text-lg leading-[1.65] text-texto-suave">
+          Indie Lab Ecuador nace para acompañar ese proceso y contribuir a una escena musical
+          independiente más profesional, conectada y sostenible.
+        </p>
+        <div class="mt-12 border-t border-borde">
+          <div class="scene-rule flex items-center justify-between gap-4 px-4 py-5 sm:px-6">
+            <h3 class="text-2xl font-bold tracking-[-.05em] uppercase sm:text-3xl">
+              IDENTIDAD.
+            </h3><span class="font-etiquetas text-xs text-texto-suave">/01</span>
+          </div>
+          <div class="scene-rule flex items-center justify-between gap-4 px-4 py-5 sm:px-6">
+            <h3 class="text-2xl font-bold tracking-[-.05em] uppercase sm:text-3xl">
+              OPORTUNIDADES.
+            </h3><span class="font-etiquetas text-xs text-texto-suave">/02</span>
+          </div>
+          <div class="scene-rule flex items-center justify-between gap-4 px-4 py-5 sm:px-6">
+            <h3 class="text-2xl font-bold tracking-[-.05em] uppercase sm:text-3xl">
+              MÚSICA ORIGINAL.
+            </h3><span class="font-etiquetas text-xs text-texto-suave">/03</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Contenedor>
+</section>

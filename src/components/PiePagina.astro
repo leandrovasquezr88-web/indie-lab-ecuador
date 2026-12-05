@@ -1,0 +1,52 @@
+---
+import Canales from "./Canales.astro";
+import Contenedor from "./ui/Contenedor.astro";
+import { sitio } from "../datos/sitio";
+---
+
+<footer class="border-t border-borde bg-fondo py-16 sm:py-20">
+  <Contenedor>
+    <div
+      class="grid gap-12 border-b border-borde pb-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]"
+    >
+      <div>
+        <a href="/" class="font-titulos text-3xl leading-none font-bold tracking-[-.06em] uppercase"
+          >Indie Lab<br /><span class="text-marca">Ecuador</span></a
+        >
+        <p class="mt-6 max-w-xs text-sm leading-7 text-texto-suave">{sitio.pie}</p>
+        <p class="mt-6 font-etiquetas text-[.66rem] tracking-[.15em] text-marca">QUITO, ECUADOR</p>
+      </div>
+      <div>
+        <p class="font-etiquetas text-[.7rem] tracking-[.15em] text-marca">NAVEGACIÓN</p>
+        <nav
+          aria-label="Navegación del pie"
+          class="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 font-etiquetas text-[.66rem] tracking-wider"
+        >
+          <a href="/" class="hover:text-marca">INICIO</a>
+          <a href="/el-programa" class="hover:text-marca">EL PROGRAMA</a>
+          <a href="/que-hacemos" class="hover:text-marca">QUÉ HACEMOS</a>
+          <a href="/artistas" class="hover:text-marca">ARTISTAS</a>
+          <a href="/alianzas" class="hover:text-marca">ALIANZAS</a>
+          <a href="/contacto" class="hover:text-marca">CONTACTO</a>
+          <a href="/postula" class="hover:text-marca">POSTULA</a>
+        </nav>
+      </div>
+      <div>
+        <p class="font-etiquetas text-[.7rem] tracking-[.15em] text-marca">CANALES</p>
+        <div class="mt-5 space-y-3 font-etiquetas text-[.66rem] tracking-wider text-texto-suave">
+          <Canales />
+        </div>
+      </div>
+    </div>
+    <div
+      class="flex flex-col gap-4 pt-7 font-etiquetas text-[.64rem] leading-6 tracking-wider text-texto-suave sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>
+        © 2026 INDIE LAB ECUADOR. TODOS LOS DERECHOS RESERVADOS. · Imágenes temporales: Unsplash.
+      </p>
+      <a href="/privacidad" class="underline-offset-4 hover:text-marca hover:underline"
+        >POLÍTICA DE PRIVACIDAD</a
+      >
+    </div>
+  </Contenedor>
+</footer>

@@ -1,0 +1,32 @@
+---
+import { contacto, mensajeWhatsApp } from "../datos/contacto";
+const canales = [
+  ["Correo", contacto.correo ? "mailto:" + contacto.correo : ""],
+  [
+    "WhatsApp",
+    contacto.whatsapp
+      ? "https://wa.me/" +
+        contacto.whatsapp.replace(/\D/g, "") +
+        "?text=" +
+        encodeURIComponent(mensajeWhatsApp)
+      : "",
+  ],
+  ["Instagram", contacto.instagram],
+  ["YouTube", contacto.youtube],
+  ["Spotify", contacto.spotify],
+];
+---
+
+<div class="channels">
+  {
+    canales.map(([nombre, url]) =>
+      url ? (
+        <a class="boton-secundario" href={url}>
+          {nombre} ↗
+        </a>
+      ) : (
+        <span class="channel">{nombre} · Próximamente</span>
+      ),
+    )
+  }
+</div>

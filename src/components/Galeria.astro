@@ -1,0 +1,109 @@
+---
+import { artistas } from "../datos/artistas";
+---
+
+<section aria-labelledby="explora">
+  <div class="gallery-head">
+    <div><p class="eyebrow">SELECT YOUR TRACK</p><h2 id="explora">Explora la escena</h2></div><div
+      class="actions"
+    >
+      <button type="button" id="prev" aria-label="Anterior" class="boton-secundario">←</button
+      ><button type="button" id="next" aria-label="Siguiente" class="boton-secundario">→</button>
+    </div>
+  </div><p class="intro">
+    Arrastra, desliza o utiliza las flechas. Selecciona un track para descubrir su historia.
+  </p><div id="tracks" class="tracks" tabindex="0" aria-label="Galería de artistas">
+    {
+      artistas.map((a, i) => (
+        <article class="track">
+          <>
+            <button
+              type="button"
+              class="track-select"
+              data-track={i}
+              aria-expanded={i === 0 ? "true" : "false"}
+              aria-controls={"info-" + i}
+            >
+              <>
+                <img src={"/fotos/" + a.foto} alt={a.alt} />
+                <span>
+                  {a.track} / {a.estado}
+                </span>
+                <strong>{a.nombre}</strong>
+              </>
+            </button>
+            <div id={"info-" + i} class="track-info" hidden={i !== 0}>
+              <>
+                <p>{a.bio}</p>
+                <a class="boton-principal" href={"/artistas/" + a.slug}>
+                  Conocer proyecto →
+                </a>
+              </>
+            </div>
+          </>
+        </article>
+      ))
+    }
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>("#tracks");
+  if (rail) {
+    const move = (n: number) =>
+      rail.scrollBy({
+        left: n * (rail.querySelector<HTMLElement>(".track")?.offsetWidth || 300),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    document.querySelector("#prev")?.addEventListener("click", () => move(-1));
+    document.querySelector("#next")?.addEventListener("click", () => move(1));
+    rail.addEventListener("keydown", (e) => {
+      if (e.target === rail && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+        move(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    let start = 0,
+      left = 0,
+      dragging = false,
+      moved = false;
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || (e.target as HTMLElement).closest("a")) return;
+      start = e.clientX;
+      left = rail.scrollLeft;
+      dragging = true;
+      moved = false;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      if (Math.abs(e.clientX - start) > 8) {
+        moved = true;
+        rail.scrollLeft = left + start - e.clientX;
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    rail.addEventListener("dragstart", (e) => e.preventDefault());
+    rail.addEventListener(
+      "click",
+      (e) => {
+        if (moved && (e as MouseEvent).detail) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true,
+    );
+    rail.querySelectorAll<HTMLButtonElement>(".track-select").forEach((b) =>
+      b.addEventListener("click", () => {
+        rail.querySelectorAll<HTMLButtonElement>(".track-select").forEach((other) => {
+          const active = other === b;
+          other.setAttribute("aria-expanded", String(active));
+          const panel = document.getElementById(other.getAttribute("aria-controls") || "");
+          if (panel) panel.hidden = !active;
+        });
+      }),
+    );
+  }
+</script>

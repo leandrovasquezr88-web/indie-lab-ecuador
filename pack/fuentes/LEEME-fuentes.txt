@@ -1,0 +1,6 @@
+Fuentes locales incorporadas desde Google Fonts. Licencias OFL incluidas por familia.
+SpaceGrotesk-Variable.ttf: Space Grotesk, peso 300 700
+Manrope-Variable.ttf: Manrope, peso 200 800
+IBMPlexMono-Regular.ttf: IBM Plex Mono, peso 400
+IBMPlexMono-Medium.ttf: IBM Plex Mono, peso 500
+Carga mediante @font-face en src/styles/global.css.

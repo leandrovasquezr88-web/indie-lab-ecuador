@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Llamado from "../components/Llamado.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Portada from "../components/inicio/Portada.astro";
+import Escenaindependiente from "../components/inicio/Escenaindependiente.astro";
+---
+
+<Layout title="Indie Lab Ecuador | Inicio">
+  <Portada />
+  <Escenaindependiente />
+  <Contenedor
+    ><div class="cards">
+      <article class="panel">
+        <h2>Descubre la generación 001</h2><p>
+          Explora las plazas de nuestra primera generación.
+        </p><a class="boton-secundario" href="/artistas">Explora la escena →</a>
+      </article><article class="panel">
+        <h2>Construimos escena</h2><p>Conoce nuestras líneas de desarrollo musical.</p><a
+          class="boton-secundario"
+          href="/que-hacemos">Ver servicios →</a>
+      </article>
+    </div><Llamado /></Contenedor
+  >
+</Layout>

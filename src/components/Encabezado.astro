@@ -1,0 +1,90 @@
+---
+import Contenedor from "./ui/Contenedor.astro";
+import { encabezado, menu } from "../datos/sitio";
+const actual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = menu.filter((item) => item.href !== "/postula");
+---
+
+<header
+  class:list={[
+    "sticky top-0 z-50 border-b border-borde bg-fondo/95 backdrop-blur-xl",
+    !encabezado.fijo && "relative",
+  ]}
+>
+  <Contenedor class="relative flex min-h-[76px] items-center justify-between gap-3 py-3">
+    <a
+      href="/"
+      class="flex min-w-0 shrink-0 items-center gap-3"
+      aria-label="Indie Lab Ecuador — Inicio"
+    >
+      <img
+        src="/logo-horizontal.jpeg"
+        width="660"
+        height="197"
+        class="h-14 w-auto max-w-[205px] object-contain"
+        alt="Indie Lab Ecuador"
+      />
+    </a>
+    <nav aria-label="Navegación principal" class="hidden xl:block">
+      <ul class="flex items-center gap-4 2xl:gap-6">
+        {
+          links.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.href === actual ? "page" : undefined}
+                class="font-etiquetas text-[.62rem] font-medium tracking-[.13em] text-texto-suave transition-colors hover:text-marca aria-[current=page]:text-marca"
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a
+      href="/postula"
+      aria-current={actual === "/postula" ? "page" : undefined}
+      class="boton-principal ml-auto hidden shrink-0 px-4 text-[.63rem] xl:inline-flex"
+      >POSTULA TU BANDA <span aria-hidden="true">↗</span></a
+    >
+    {
+      encabezado.menu !== "barra" && (
+        <details class="group xl:hidden">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 border border-borde px-3 font-etiquetas text-xs text-texto [&::-webkit-details-marker]:hidden">
+            <>
+              <span aria-hidden="true" class="group-open:hidden">
+                ☰
+              </span>
+              <span aria-hidden="true" class="hidden group-open:inline">
+                ✕
+              </span>
+            </>{" "}
+            MENÚ
+          </summary>
+          <nav
+            aria-label="Menú móvil"
+            class="absolute inset-x-0 top-full z-50 border-b border-borde bg-fondo px-5 py-4 shadow-lg"
+          >
+            <ul class="flex flex-col gap-1">
+              {menu.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={item.href === actual ? "page" : undefined}
+                    class:list={[
+                      "block border-b border-borde/40 py-3 font-etiquetas text-xs tracking-[.14em] hover:text-marca",
+                      item.href === actual && "text-marca",
+                    ]}
+                  >
+                    {item.texto}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      )
+    }
+  </Contenedor>
+</header>

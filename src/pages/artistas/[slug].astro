@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Pagina from "../../components/Pagina.astro";
+import Llamado from "../../components/Llamado.astro";
+import { artistas } from "../../datos/artistas";
+export function getStaticPaths() {
+  return artistas.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+---
+
+<Layout title={a.nombre + " | Indie Lab Ecuador"}
+  ><Pagina etiqueta={a.track} titulo={a.nombre} texto={a.estado}
+    ><div class="profile">
+      <img class="cover" src={"/fotos/" + a.foto} alt={a.alt} /><article class="panel">
+        <h2>El proyecto</h2><p>{a.bio}</p><p>
+          Biografía y enlaces musicales pendientes de confirmación.
+        </p><a class="boton-secundario" href="/artistas">← Volver a artistas</a>
+      </article>
+    </div><Llamado /></Pagina
+  ></Layout
+>

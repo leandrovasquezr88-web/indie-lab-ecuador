@@ -1,0 +1,66 @@
+---
+import Contenedor from "../ui/Contenedor.astro";
+---
+
+<section
+  id="portada"
+  class="hero-stage relative flex min-h-[650px] items-center overflow-hidden border-b border-borde/70 py-16 sm:min-h-[710px] lg:min-h-[740px]"
+>
+  <img
+    src="/fotos/indie-live-temporal.jpg"
+    alt="Público y luces de concierto, imagen referencial"
+    class="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+  />
+  <div class="hero-beam left-[22%] rotate-[18deg]" aria-hidden="true"></div>
+  <div class="hero-beam left-[67%] -rotate-[16deg]" aria-hidden="true"></div>
+  <div class="grid-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+  <Contenedor class="relative z-10">
+    <div
+      class="mb-8 font-etiquetas text-[.68rem] leading-5 font-medium tracking-[.16em] text-marca sm:mb-9"
+    >
+      QUITO, ECUADOR — DESARROLLO MUSICAL INDEPENDIENTE
+    </div>
+    <h1
+      class="max-w-[1120px] font-titulos text-[clamp(3.45rem,9.1vw,8.4rem)] leading-[.91] font-bold tracking-[-.065em] uppercase"
+    >
+      Tu música no<br class="hidden lg:block" /> termina en el<br class="hidden lg:block" />
+      <span class="text-marca">ensayo.</span>
+    </h1>
+    <p class="mt-8 max-w-2xl text-lg leading-relaxed text-texto/90 sm:text-xl md:mt-10">
+      Transformamos ideas musicales en proyectos con identidad, estrategia y oportunidades reales
+      para crecer.
+    </p>
+    <div class="mt-9 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a class="boton-principal" href="/postula"
+          >POSTULA TU BANDA <span aria-hidden="true">→</span></a
+        >
+        <a class="boton-secundario" href="/el-programa"
+          >DESCUBRE INDIE LAB <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <div
+        class="flex w-full max-w-[320px] items-center gap-4 border border-borde bg-fondo/80 p-4 sm:p-5"
+      >
+        <div class="eq" aria-hidden="true">
+          <span class="h-[.5rem]"></span><span class="h-[1.4rem]"></span><span class="h-4"
+          ></span><span class="h-[1.1rem]"></span><span class="h-[.7rem]"></span><span
+            class="h-[1.3rem]"></span>
+        </div>
+        <div>
+          <p class="font-etiquetas text-[.65rem] tracking-[.15em] text-marca">● GENERACIÓN 001</p><p
+            class="mt-1 font-etiquetas text-[.66rem] tracking-[.12em]"
+          >
+            CONVOCATORIA PARA 2 BANDAS
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="mt-14 flex items-center justify-between border-t border-borde/50 pt-4 font-etiquetas text-[.6rem] tracking-[.17em] text-texto-suave"
+      aria-hidden="true"
+    >
+      <span>CH-01 / INPUT</span><span>−∞ dB ······ 0 dB</span><span>SCROLL ↓</span>
+    </div>
+  </Contenedor>
+</section>
